@@ -1,15 +1,9 @@
-function App() {
-  const pastry = 'cinnamon rolls'
-  const season = 'Christmas'
+function Car({ color, brand }) {
+  return <h1>My {color} {brand}!</h1>
+}
 
-  return (
-    <div>
-      <h2>My Favorite Pastry and Season</h2>
-      <p>
-        My favorite pastry is {pastry}, especially in {season} season.
-      </p>
-    </div>
-  )
+function App() {
+  return <Car color="silver" brand="Porche" />
 }
 
 export default App
