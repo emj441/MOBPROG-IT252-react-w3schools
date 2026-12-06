@@ -1,22 +1,29 @@
-function Card({ title, children }) {
+import { useState } from 'react'
+
+function App() {
+  const [inputs, setInputs] = useState({ firstname: '', lastname: '' })
+
+  const handleChange = (e) => {
+    setInputs({ ...inputs, [e.target.name]: e.target.value })
+  }
+
   return (
-    <div style={{ border: "1px solid gray", padding: 10, margin: 10 }}>
-      <h2>{title}</h2>
-      {children}
+    <div>
+      <h1>React Multiple Inputs</h1>
+      <form>
+        <label>
+          First name:
+          <input name="firstname" value={inputs.firstname} onChange={handleChange} />
+        </label>
+        <br />
+        <label>
+          Last name:
+          <input name="lastname" value={inputs.lastname} onChange={handleChange} />
+        </label>
+      </form>
+      <p>Current values: {inputs.firstname} {inputs.lastname}</p>
     </div>
-  );
+  )
 }
 
-export default function App() {
-  return (
-    <>
-      <h1>React Props Children</h1>
-      <Card title="Card 1">
-        <p>This paragraph is passed as children.</p>
-      </Card>
-      <Card title="Card 2">
-        <button>I am a child too</button>
-      </Card>
-    </>
-  );
-}
+export default App
