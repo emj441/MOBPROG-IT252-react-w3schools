@@ -1,29 +1,23 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from "react";
 
-function App() {
-  const [inputs, setInputs] = useState({ firstname: '', lastname: '' })
+export default function App() {
+  const [inputValue, setInputValue] = useState("");
+  const count = useRef(0);
 
-  const handleChange = (e) => {
-    setInputs({ ...inputs, [e.target.name]: e.target.value })
-  }
+  useEffect(() => {
+    count.current = count.current + 1;
+  });
 
   return (
-    <div>
-      <h1>React Multiple Inputs</h1>
-      <form>
-        <label>
-          First name:
-          <input name="firstname" value={inputs.firstname} onChange={handleChange} />
-        </label>
-        <br />
-        <label>
-          Last name:
-          <input name="lastname" value={inputs.lastname} onChange={handleChange} />
-        </label>
-      </form>
-      <p>Current values: {inputs.firstname} {inputs.lastname}</p>
-    </div>
-  )
+    <>
+      <h1>React useRef</h1>
+      <p>Type in the input field:</p>
+      <input
+        type="text"
+        value={inputValue}
+        onChange={(e) => setInputValue(e.target.value)}
+      />
+      <h2>Render Count: {count.current}</h2>
+    </>
+  );
 }
-
-export default App
