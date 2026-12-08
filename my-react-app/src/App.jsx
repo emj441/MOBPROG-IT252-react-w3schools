@@ -1,23 +1,12 @@
-import { useState, useEffect, useRef } from "react";
-
-export default function App() {
-  const [inputValue, setInputValue] = useState("");
-  const count = useRef(0);
-
-  useEffect(() => {
-    count.current = count.current + 1;
-  });
-
+function App() {
   return (
-    <>
-      <h1>React useRef</h1>
-      <p>Type in the input field:</p>
-      <input
-        type="text"
-        value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
-      />
-      <h2>Render Count: {count.current}</h2>
-    </>
+    <div className="App">
+      <h1>Hello MOBPROG-IT252 World!</h1>
+      <h2>Happy 2026 SoCITFest!</h2>
+      <h2>Have a good long weekend and holiday</h2>
+      <h3>Mary Jessie S. Brito</h3>
+    </div>
   );
 }
+
+export default App;
